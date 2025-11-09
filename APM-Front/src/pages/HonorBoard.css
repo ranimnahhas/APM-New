@@ -1,0 +1,462 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+
+.honor-board {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Tajawal', sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  
+}
+
+/* قسم البطل */
+.hero-section {
+  background: linear-gradient(to right, #791770, #5d1259);
+  color: white;
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-icon {
+  font-size: 60px;
+  margin-bottom: 30px;
+  color: #FFD700;
+  text-shadow: 0 0 10px rgba(234, 179, 7, 0.7);
+}
+
+.hero-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.hero-btn {
+  color: white;
+  font-weight: bold;
+  padding: 12px 35px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.primary-btn {
+  background-color: #FFD700;
+}
+
+.primary-btn:hover {
+  background-color: #e6c200;
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background-color: #791770;
+}
+
+.secondary-btn:hover {
+  background-color: #5d1259;
+  transform: translateY(-2px);
+}
+
+/* قسم الإحصائيات */
+.stats-section {
+  background-color: white;
+  padding: 50px 20px;
+}
+
+.stats-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.stat-card-honor {
+  background-color: #f9f9f9;
+  padding: 35px;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.stat-card-honor:hover {
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transform: translateY(-5px);
+}
+
+.stat-icon-honor{
+  font-size: 40px;
+  margin-bottom: 15px;
+  color: #791770;
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.stat-text {
+  color: #666;
+}
+
+.projects-section {
+  padding: 80px 20px;
+  background-color: #f8f9fa;
+}
+
+.section-title-honor {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title-honor h2 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #333;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title-honor h2::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, #791770, #5d1259);
+  margin: 15px auto;
+  border-radius: 2px;
+}
+
+.section-title-honor p {
+  color: #666;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.top-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+  margin-bottom: 60px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.project-card-honor {
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.project-card-honor::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(to right, #791770, #5d1259);
+}
+
+.project-card-honor:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.project-content {
+  padding: 30px;
+}
+
+.project-header-honor {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
+.project-title-honor {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.project-category {
+  background-color: #f0e6ff;
+  color: #791770;
+  font-size: 0.9rem;
+  font-weight: bold;
+  padding: 5px 15px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.project-description-honor {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.project-supervisor-note {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px dashed #eee;
+}
+
+.note-label {
+  font-weight: bold;
+  color: #791770;
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.note-content {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  background: rgba(121, 23, 112, 0.05);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* جميع المشاريع - تم تحديثه */
+.all-projects-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.all-projects-title h3 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.all-projects-title p {
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.small-project-card {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  border-left: 4px solid #791770;
+  transition: all 0.3s ease;
+}
+
+.small-project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.small-project-content {
+  padding: 25px;
+}
+
+.small-project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+.small-project-title-honor {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.small-project-category {
+  background-color: #f0e6ff;
+  color: #791770;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 3px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.small-project-description {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.small-project-footer .project-supervisor-note {
+  margin-top: 15px;
+  padding-top: 15px;
+}
+
+.small-note-label {
+  font-size: 0.9rem;
+  color: #791770;
+}
+
+.small-note-content {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #555;
+}
+
+/* تأثيرات إضافية */
+.graduation {
+  background-color: #e3f2fd !important;
+  color: #1976d2 !important;
+}
+
+.semester {
+  background-color: #e8f5e9 !important;
+  color: #388e3c !important;
+}
+
+/* التحميل والخطأ - تم تحديثه */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.spinner {
+  font-size: 3rem;
+  color: #791770;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #f8f9fa;
+  padding: 20px;
+}
+
+.error-message {
+  background-color: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  max-width: 500px;
+}
+
+.error-message h3 {
+  color: #d32f2f;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.error-message p {
+  color: #555;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.retry-btn {
+  background: linear-gradient(to right, #791770, #5d1259);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.retry-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(121, 23, 112, 0.3);
+}
+
+/* التكيف مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .hero-description {
+    font-size: 1rem;
+  }
+  
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .top-projects, .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-title-honor h2 {
+    font-size: 1.8rem;
+  }
+}

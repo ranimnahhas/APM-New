@@ -1,0 +1,1417 @@
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+     
+        /* الأساسيات */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        /* أنماط زر لوحة الشرف */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-profile.btn-sm {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.btn-profile i.fas.fa-medal {
+  margin-left: 5px;
+}
+
+/* تحسينات للعرض على الأجهزة الصغيرة */
+@media (max-width: 768px) {
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .btn-profile.btn-sm {
+    margin-top: 8px;
+    align-self: flex-end;
+  }
+}
+      /*  body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        */
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .student-profile-container{
+            min-width: fit-content;
+            background-color: #f5f7fa;
+        }
+        
+        .container-profile {
+            min-width: 100vh;
+            margin: 20px;
+            
+            padding: 20px 0;
+        }
+        
+        /* الهيدر المعدل */
+      
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IGlkPSJwYXR0ZXJuLWJnIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ0cmFuc3BhcmVudCI+PC9yZWN0PjxjaXJjbGUgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuMDgpIiBjeD0iMjAiIGN5PSIyMCIgcj0iMiI+PC9jaXJjbGU+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCBmaWxsPSJ1cmwoI3BhdHRlcm4pIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48L3JlY3Q+PC9zdmc+');
+            opacity: 0.2;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            margin-top: 2rem;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            font-size: 22px;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0 15px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .nav-link i {
+            margin-left: 8px;
+        }
+        
+        /* حاوية الإشعارات والدردشة */
+        .notifications-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 20px;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            background-color: #eab308;
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        .notification-icon, .message-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .notification-icon:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .message-icon:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* الجزء الخاص بالإشعارات */
+        .notification-dropdown {
+            position: absolute;
+            top: 60px;
+            left: -250px;
+            width: 350px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: none;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .notification-dropdown.show {
+            display: block;
+            animation: fadeInDown 0.3s ease forwards;
+        }
+        
+        .notification-header {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .notification-title {
+            font-weight: 700;
+            font-size: 16px;
+            color: #333;
+        }
+        
+        .mark-all-read {
+            color: #791770;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        
+        .notification-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .notification-item:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .notification-item.unread {
+            background-color: #f8f5ff;
+        }
+        
+        .notification-icon-small {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(121, 23, 112, 0.1);
+            color: #791770;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            flex-shrink: 0;
+        }
+        
+        .notification-content {
+            flex-grow: 1;
+        }
+        
+        .notification-text {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .notification-time {
+            font-size: 12px;
+            color: #777;
+        }
+        
+        .notification-footer {
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .view-all {
+            color: #791770;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        /* الجزء الخاص بالدردشة */
+        .chat-dropdown {
+            position: absolute;
+            top: 60px;
+            left: -300px;
+            width: 350px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: none;
+            max-height: 500px;
+            overflow: hidden;
+        }
+        
+        .chat-dropdown.show {
+            display: block;
+            animation: fadeInDown 0.3s ease forwards;
+        }
+        
+        .chat-header {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #791770;
+            color: white;
+        }
+        
+        .chat-title {
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .chat-close {
+            cursor: pointer;
+        }
+        
+        .chat-body {
+            padding: 15px;
+            height: 350px;
+            overflow-y: auto;
+        }
+        
+        .message-item {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message-item.sent {
+            align-items: flex-end;
+        }
+        
+        .message-item.received {
+            align-items: flex-start;
+        }
+        
+        .message-content {
+            max-width: 70%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            margin-bottom: 5px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .message-item.sent .message-content {
+            background-color: #791770;
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message-item.received .message-content {
+            background-color: #f0f0f0;
+            color: #333;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .message-time {
+            font-size: 11px;
+            color: #777;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+            background-color: #f9f9f9;
+            border-radius: 0 0 12px 12px;
+        }
+        
+        .chat-input input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+        
+        .chat-send-btn {
+            margin-right: 10px;
+            background-color: #791770;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* تعديلات اللون للأزرار والبطاقات لاستخدام اللونين بشكل منفصل */
+        .btn-primary-profile {
+            background-color: #791770;
+            color: white;
+        }
+        
+        .btn-primary-profile:hover {
+            background-color: #5d0e56;
+        }
+        
+        .progress-fill-profile{
+            background-color: #791770;
+        }
+        
+        /* بطاقات الإحصائيات باستخدام اللون الأصفر فقط */
+        .stat-card-profile {
+            background-color: #ece4eb;
+            color: white;
+        }
+        
+        .stat-card-profile:nth-child(2) {
+            background-color: #fff2cb;
+        }
+        
+        .stat-card-profile:nth-child(3) {
+            background-color: #fff1f7 ;
+        }
+        
+        /* تعديل رأس المشروع */
+        .project-header-profile {
+            background-color: #791770;
+        }
+        
+        /* البقية من الأنماط الأصلية تبقى كما هي بدون تعديل */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        /*body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }*/
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+       /* .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;a
+            padding: 20px 0;
+        }*/
+        
+        /* الملف الشخصي */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+            .form-input-profile-edit{
+                width: 100% !important;
+              }
+        }
+        
+        /* الجانب الأيمن */
+        .profile-sidebar {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            height: fit-content;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 0 auto 15px;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-pic:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .profile-title {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: #10b981;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .verified-badge i {
+            margin-left: 5px;
+            font-size: 10px;
+        }
+        
+        /* معلومات الملف */
+        .profile-info-section {
+            margin-bottom: 30px;
+        }
+        
+        .info-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #444;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-title i {
+            margin-left: 10px;
+            color: #791770;
+        }
+        
+        .info-item {
+            display: flex;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+        
+        .info-item i {
+            width: 30px;
+            height: 30px;
+            background-color: rgba(121, 23, 112, 0.1);
+            color: #791770;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 12px;
+            flex-shrink: 0;
+        }
+        
+        .info-text {
+            flex-grow: 1;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 3px;
+        }
+        
+        .info-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        /* المهارات */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .skill-tag {
+            background-color: rgba(121, 23, 112, 0.1);
+            color: #791770;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            background-color: rgba(121, 23, 112, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* المحتوى الرئيسي */
+        .profile-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        /* البطاقات */
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #444;
+            position: relative;
+            padding-right: 15px;
+        }
+        
+        .card-title::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            bottom: -10px;
+            width: 50px;
+            height: 3px;
+            background-color: #791770;
+            border-radius: 3px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        /* الإحصائيات */
+        .stats-grid-profile {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .stat-card-profile {
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: block;
+            color: #791770;
+        }
+        
+        .stat-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .stat-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+        
+        /* المشاريع */
+        .projects-grid-profile {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .project-card-pro {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+        
+        .project-card-pro:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-header-profile {
+            height: 40px;
+            background-color: #791770;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .project-status {
+            margin-right: auto;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        .project-body {
+            padding: 20px;
+        }
+        
+        .project-title-profile {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #444;
+        }
+        
+        .project-description-profile{
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .project-deadline {
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+        
+        .project-deadline i {
+            margin-left: 8px;
+            color: #791770;
+        }
+        
+        .project-progress {
+            margin-bottom: 20px;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .progress-bar-profile {
+            height: 6px;
+            background-color: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-fill-profile {
+            height: 100%;
+            background-color: #791770;
+            border-radius: 3px;
+            transition: width 0.6s ease;
+        }
+        
+        .project-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-profile {
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-profile i {
+            margin-left: 8px;
+        }
+        
+        .btn-primary-profile {
+            background-color: #791770;
+            color: white;
+        }
+        
+        .btn-primary-profile:hover {
+            box-shadow: 0 4px 12px rgba(121, 23, 112, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: white;
+            color: #791770;
+            border: 1px solid #791770;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(121, 23, 112, 0.05);
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+        
+        /* إضافة مشروع جديد */
+        .add-project {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            min-height: 200px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px dashed #ddd;
+            border-radius: 12px;
+            color: #666;
+        }
+        
+        .add-project:hover {
+            border-color: #791770;
+            background-color: rgba(121, 23, 112, 0.03);
+            color: #791770;
+        }
+        
+        .add-project i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .add-project h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        /* الخبرات */
+        .experience-item {
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            background-color: #f9f9f9;
+            border-right: 4px solid #791770;
+            transition: all 0.3s ease;
+        }
+        
+        .experience-item:hover {
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .experience-title {
+            font-weight: 600;
+            color: #444;
+            font-size: 16px;
+        }
+        
+        .experience-date {
+            font-size: 13px;
+            color: #791770;
+            background-color: rgba(121, 23, 112, 0.1);
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        
+        .experience-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .profile-pic-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+          }
+          
+          .profile-pic-placeholder i {
+            font-size: 80px;
+            color: #7f8c8d;
+          }
+          
+          .no-experiences,
+          .no-skills {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 10px;
+            font-size: 0.9rem;
+          }
+        
+        /* الإنجازات */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .achievement-item {
+            padding: 15px;
+            border-radius: 12px;
+            background-color: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+        
+        .achievement-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .achievement-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #791770;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+        
+        .achievement-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #444;
+        }
+        
+        .achievement-info p {
+            color: #666;
+            font-size: 13px;
+        }
+        
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            color: #666;
+            font-size: 14px;
+            margin-top: 50px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* الرسوم المتحركة */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate {
+            animation: fadeIn 0.6s ease forwards;
+            opacity: 0;
+        }
+        
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        
+        /* زر إنشاء مشروع */
+        .create-project-btn {
+            background-color: #791770;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            margin-right: 20px;
+            box-shadow: 0 5px 15px rgba(121, 23, 112, 0.3);
+        }
+        
+        .create-project-btn:hover {
+            box-shadow: 0 8px 25px rgba(121, 23, 112, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .create-project-btn i {
+            margin-left: 10px;
+        }
+        
+        /* صفحة المهام */
+        .tasks-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .tasks-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #444;
+        }
+        
+        .task-list {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .task-item {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .task-item:last-child {
+            border-bottom: none;
+        }
+        
+        .task-item:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .task-checkbox {
+            margin-left: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            border: 2px solid #791770;
+            border-radius: 4px;
+            appearance: none;
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .task-checkbox:checked {
+            background-color: #791770;
+        }
+        
+        .task-checkbox:checked::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); 
+            font-size: 12px;
+            color: white;
+        }
+        
+        .task-details {
+            flex-grow: 1;
+        }
+        
+        .task-title {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .task-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .task-date-profile {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            align-items: center;
+        }
+        .task-assigner {
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            align-items: center;
+        }
+        .task-stage{
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            align-items: center;
+        }
+        
+        .task-date-profile i {
+            margin-left: 5px;
+            color: #791770;
+        }
+        .task-assigner i {
+            margin-left: 5px;
+            color: #791770;
+            position: relative;
+            left: 1px;
+        }
+
+        .task-stage i {
+            margin-left: 3px;
+            color: #791770;
+            position: relative;
+            left: 2px;
+        }
+        
+        .task-priority {
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-right: 15px;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+        
+        .priority-high { background-color: rgba(239, 68, 68, 0.1); color: #ef4444; }
+        .priority-medium { background-color: rgba(234, 179, 8, 0.1); color: #eab308; }
+        .priority-low { background-color: rgba(16, 185, 129, 0.1); color: #10b981; }
+
+
+        /* أنماط react-select */
+.react-select-container {
+    direction: rtl;
+    text-align: right;
+    margin-bottom: 15px;
+  }
+  
+  .react-select__control {
+    border: 1px solid #ddd;
+    min-height: 44px;
+    border-radius: 8px;
+    transition: all 0.3s;
+  }
+  
+  .react-select__control--is-focused {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 1px #4a90e2;
+  }
+  
+  .react-select__value-container {
+    padding: 2px 12px;
+  }
+  
+  .react-select__multi-value {
+    background-color: #f0f7ff;
+    border-radius: 4px;
+    direction: ltr;
+  }
+  
+  .react-select__multi-value__label {
+    color: #2c5282;
+    padding: 2px 6px;
+  }
+  
+  .react-select__multi-value__remove {
+    color: #2c5282;
+  }
+  
+  .react-select__menu {
+    z-index: 1000;
+  }
+  
+  .react-select__option {
+    text-align: right;
+    padding: 8px 12px;
+  }
+  
+  .react-select__option--is-focused {
+    background-color: #ebf4ff;
+  }
+  
+  .react-select__option--is-selected {
+    background-color: #4a90e2;
+    color: white;
+  }
+  
+  
+  .react-select__indicator-separator {
+    display: none;
+  }
+  
+  .react-select__dropdown-indicator {
+    color: #718096;
+  }
+  
+  .react-select__clear-indicator {
+    color: #718096;
+  }
+        
+
+        /* وسائط متجاوبة */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+            }
+            
+            .stats-grid-profile {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid-profile{
+                grid-template-columns: 1fr;
+            }
+            
+            .card-title {
+                font-size: 18px;
+            }
+            
+            .notification-dropdown, .chat-dropdown {
+                width: 300px;
+                left: -200px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .notification-dropdown, .chat-dropdown {
+                width: 280px;
+                left: -150px;
+            }
+        }
+        
+        /* نموذج إنشاء مشروع */
+        .modal-overlay-profile {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+          /*  display: none;*/
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 20px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: #791770;
+        }
+        
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #444;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-input-profile, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+        }
+        .form-input-profile-edit{
+            width: 200px;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-input-profile:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #791770;
+            box-shadow: 0 0 0 3px rgba(121, 23, 112, 0.1);
+        }
+        /* أنماط الطلاب المختارين */
+.selected-students-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+  
+  .selected-student-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .achievement-date-icon{
+    margin-left: 10px;
+  }
+  
+  .selected-student-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .selected-student-name {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  
+  .selected-student-skills {
+    font-size: 0.8rem;
+    color: #666;
+  }
+  
+  .remove-student-btn {
+    background: none;
+    border: none;
+    color: #ff4444;
+    cursor: pointer;
+    font-size: 1rem;
+  }
